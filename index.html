@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Ritmo de Treinos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17202B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Treinos">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1F4;--card:#fff;--ink:#17202B;--mut:#5C6B7A;--line:#D5DCE3;--acc:#2457D6;--ok:#1F9D55;--warn:#C98204;--bad:#D64545}
+@media (prefers-color-scheme:dark){:root{--bg:#10161D;--card:#18212B;--ink:#E8EDF2;--mut:#93A1AF;--line:#2A3642;--acc:#6E95F5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;margin:0}
+h1{font-size:2.4rem;line-height:1}h2{font-size:1.3rem;margin:24px 0 10px}
+.sub,.info{color:var(--mut)}.info{font-size:.9rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+button{font:600 1rem Barlow,sans-serif;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;background:var(--acc);color:#fff}
+button.done{background:var(--ok)}button.ghost{background:none;color:var(--acc);padding:6px 0}
+.ck,.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+label{font-size:.85rem;color:var(--mut);display:grid;gap:4px}
+input{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{padding:14px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.big{font-size:1.6rem}.name{font-weight:600}
+.track{position:relative;height:14px;background:var(--line);border-radius:7px;margin:8px 0 6px}
+.fill{height:100%;border-radius:7px}.mark{position:absolute;top:-5px;width:3px;height:24px;background:var(--ink);border-radius:2px}
+.err{color:var(--bad);font-size:.9rem;min-height:1.3em}
+[hidden]{display:none!important}
+</style></head><body><main>
+<div class="top"><h1>Ritmo de Treinos</h1><button id="sair" class="ghost" hidden>Sair</button></div>
+<p class="sub">Faça check-in no dia que treinar. O traço preto mostra onde cada um deveria estar hoje.</p>
+
+<section id="login" class="box" hidden>
+  <div class="name" id="ltit">Entrar</div>
+  <div class="f"><label>Nome<input id="lnome" autocomplete="username"></label><label>Senha<input id="lsenha" type="password" autocomplete="current-password"></label></div>
+  <div class="err" id="lerr"></div>
+  <button id="lbtn">Entrar</button> <button id="ltroca" class="ghost">Criar conta</button>
+</section>
+
+<section id="app" hidden>
+  <div id="eu" class="box"></div>
+  <h2>Equipe</h2>
+  <div id="lista" class="box"><span class="info">Ninguém cadastrou meta ainda.</span></div>
+</section>
+<p class="err" id="msg"></p>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// COLE AQUI a configuração do seu projeto Firebase (passo 3 do guia)
+const firebaseConfig = {
+  apiKey: "COLE_AQUI",
+  authDomain: "COLE_AQUI",
+  projectId: "COLE_AQUI",
+  appId: "COLE_AQUI"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+db.enablePersistence().catch(()=>{});
+const $=id=>document.getElementById(id);
+let me=null,rows=[],editando=false,criando=false,unsub=null;
+const email=n=>n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')+'@treinos.app';
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dt=s=>new Date(s+'T12:00:00'),dias=(a,b)=>Math.round((dt(b)-dt(a))/864e5)+1;
+
+$('ltroca').onclick=()=>{criando=!criando;$('ltit').textContent=criando?'Criar conta':'Entrar';$('lbtn').textContent=criando?'Criar conta':'Entrar';$('ltroca').textContent=criando?'Já tenho conta':'Criar conta';$('lerr').textContent=''};
+$('lbtn').onclick=async()=>{
+  const nome=$('lnome').value.trim(),senha=$('lsenha').value;
+  if(email(nome)==='@treinos.app'){$('lerr').textContent='Digite seu nome.';return}
+  if(senha.length<6){$('lerr').textContent='A senha precisa ter pelo menos 6 caracteres.';return}
+  try{
+    if(criando){const c=await auth.createUserWithEmailAndPassword(email(nome),senha);await c.user.updateProfile({displayName:nome})}
+    else await auth.signInWithEmailAndPassword(email(nome),senha);
+  }catch(e){$('lerr').textContent=e.code==='auth/email-already-in-use'?'Esse nome já está em uso. Escolha outro ou entre.':criando?'Não foi possível criar a conta.':'Nome ou senha incorretos.'}
+};
+$('sair').onclick=()=>auth.signOut();
+
+auth.onAuthStateChanged(u=>{
+  me=u;$('login').hidden=!!u;$('app').hidden=!u;$('sair').hidden=!u;
+  if(unsub){unsub();unsub=null}
+  if(u)unsub=db.collection('atletas').onSnapshot(s=>{rows=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>$('msg').textContent='Erro ao carregar os dados.');
+});
+
+function calc(r){
+  const total=dias(r.inicio,r.fim),dec=Math.min(Math.max(dias(r.inicio,hoje()),0),total);
+  const feitos=(r.dias||[]).filter(d=>d>=r.inicio&&d<=r.fim).length,esp=r.meta*dec/total;
+  return{feitos,esp,diff:feitos-esp,porSem:Math.max(r.meta-feitos,0)/Math.max((total-dec)/7,1/7),pct:Math.min(feitos/r.meta,1),pEsp:Math.min(esp/r.meta,1)};
+}
+const status=c=>c.diff>=0?['No ritmo ou à frente (+'+c.diff.toFixed(1)+')','var(--ok)']:c.diff>-2?['Um pouco atrás ('+c.diff.toFixed(1)+')','var(--warn)']:['Atrasado ('+c.diff.toFixed(1)+')','var(--bad)'];
+
+function render(){
+  const mine=rows.find(r=>r.id===me.uid),box=$('eu');
+  if(mine&&!editando){
+    const feito=(mine.dias||[]).includes(hoje());
+    box.innerHTML='<div class="ck"><div><div class="name">Treinou hoje?</div><div class="info"></div></div><button></button></div><button class="ghost">Editar minha meta</button>';
+    box.querySelector('.info').textContent='Meta: '+mine.meta+' treinos até '+dt(mine.fim).toLocaleDateString('pt-BR');
+    const b=box.querySelector('.ck button');b.textContent=feito?'Check-in feito ✓':'Fazer check-in';if(feito)b.className='done';
+    b.onclick=()=>{const h=hoje(),d=(mine.dias||[]).filter(x=>x!==h);if(!feito)d.push(h);
+      db.doc('atletas/'+me.uid).update({dias:d.sort()}).catch(()=>$('msg').textContent='Não foi possível registrar o check-in.')};
+    box.querySelector('.ghost').onclick=()=>{editando=true;render()};
+  }else{
+    const y=new Date().getFullYear();
+    box.innerHTML='<div class="name">Minha meta</div><div class="f"><label>Quantos treinos<input id="m" type="number" min="1"></label><label>De<input id="i" type="date"></label><label>Até<input id="t" type="date"></label></div><button id="s">Salvar meta</button>';
+    $('m').value=mine?.meta||200;$('i').value=mine?.inicio||y+'-01-01';$('t').value=mine?.fim||y+'-12-31';
+    $('s').onclick=async()=>{const meta=+$('m').value,inicio=$('i').value,fim=$('t').value;
+      if(!meta||!inicio||!fim||fim<inicio){$('msg').textContent='Preencha a meta e um período válido.';return}
+      try{await db.doc('atletas/'+me.uid).set({nome:me.displayName||'Participante',meta,inicio,fim,dias:mine?.dias||[]});editando=false;$('msg').textContent='';render()}
+      catch(e){$('msg').textContent='Não foi possível salvar a meta.'}};
+  }
+  const l=$('lista');if(!rows.length)return;l.innerHTML='';
+  rows.map(r=>({r,c:calc(r)})).sort((a,b)=>b.c.diff-a.c.diff).forEach(({r,c})=>{
+    const [txt,cor]=status(c),d=document.createElement('div');d.className='row';
+    d.innerHTML='<div class="top"><span class="name"></span><span class="big"></span></div><div class="track"><div class="fill"></div><div class="mark"></div></div><div class="top"><span class="name t" style="font-size:.9rem"></span><span class="info e"></span></div><div class="info w"></div>';
+    d.querySelector('.name').textContent=r.nome+(r.id===me.uid?' (você)':'');
+    d.querySelector('.big').textContent=c.feitos+'/'+r.meta;
+    const f=d.querySelector('.fill');f.style.width=c.pct*100+'%';f.style.background=cor;
+    d.querySelector('.mark').style.left='calc('+c.pEsp*100+'% - 1px)';
+    const t=d.querySelector('.t');t.textContent=txt;t.style.color=cor;
+    d.querySelector('.e').textContent='Deveria ter '+c.esp.toFixed(1);
+    d.querySelector('.w').textContent='Precisa de '+c.porSem.toFixed(1)+' treinos por semana para bater a meta';
+    l.append(d);
+  });
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
