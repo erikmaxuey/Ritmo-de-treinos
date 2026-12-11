@@ -2,56 +2,54 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Ritmo de Treinos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17202B">
+<meta name="theme-color" content="#11161C">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Treinos">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF1F4;--card:#fff;--ink:#17202B;--mut:#5C6B7A;--line:#D5DCE3;--acc:#2457D6;--ok:#1F9D55;--warn:#C98204;--bad:#D64545}
-@media (prefers-color-scheme:dark){:root{--bg:#10161D;--card:#18212B;--ink:#E8EDF2;--mut:#93A1AF;--line:#2A3642;--acc:#6E95F5}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
-h1,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;margin:0}
-h1{font-size:2.4rem;line-height:1}h2{font-size:1.3rem;margin:24px 0 10px}
-.sub,.info{color:var(--mut)}.info{font-size:.9rem}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
-button{font:600 1rem Barlow,sans-serif;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;background:var(--acc);color:#fff}
-button.done{background:var(--ok)}button.ghost{background:none;color:var(--acc);padding:6px 0}
-.ck,.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+:root{--bg:#F2F3F5;--card:#fff;--ink:#11161C;--mut:#66717D;--line:#E1E5EA;--acc:#FF5A36;--acc2:#FFE6DF;--ok:#16A36A;--warn:#D98E04;--bad:#E04848;--nav:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0B0F13;--card:#151B22;--ink:#EEF2F6;--mut:#8E99A5;--line:#252E38;--acc:#FF6B4A;--acc2:#3A1D16;--nav:#11161C}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top)}
+main{max-width:600px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom))}
+h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;margin:0;letter-spacing:.2px}
+h1{font-size:2.1rem;line-height:1.05}h2{font-size:1.35rem;margin:26px 0 10px}
+.mut{color:var(--mut)}.sm{font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+button{font:600 1rem Barlow,sans-serif;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:var(--ink);color:var(--card)}
+button.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+button.lnk{background:none;color:var(--acc);padding:6px 0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 label{font-size:.85rem;color:var(--mut);display:grid;gap:4px}
-input{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.row{padding:14px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
-.big{font-size:1.6rem}.name{font-weight:600}
-.track{position:relative;height:14px;background:var(--line);border-radius:7px;margin:8px 0 6px}
-.fill{height:100%;border-radius:7px}.mark{position:absolute;top:-5px;width:3px;height:24px;background:var(--ink);border-radius:2px}
-.err{color:var(--bad);font-size:.9rem;min-height:1.3em}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--acc2);color:var(--acc);display:inline-flex;align-items:center;justify-content:center;font-weight:600;flex:none;object-fit:cover;overflow:hidden}
+.av.g{width:84px;height:84px;font-size:1.6rem}
+.big{background:var(--acc);color:#fff;width:100%;padding:22px;font-size:1.3rem;border-radius:18px;font-family:"Barlow Condensed",sans-serif;letter-spacing:.5px}
+.feito{background:var(--ok)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:.8rem;margin-top:10px}
+.cal span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.cal .t{background:var(--acc);color:#fff;font-weight:600}.cal .h{outline:2px solid var(--ink)}.cal .w{color:var(--mut)}
+.rings{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;text-align:center}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.bar{display:flex;height:10px;margin:8px 0 4px}.bar>div{flex:1;display:flex}.bar .z{flex:none;width:2px;background:var(--ink)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0;text-align:center}.st div{background:var(--bg);border-radius:10px;padding:6px}.st span{display:block;font-size:.75rem;color:var(--mut)}.st b{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem}
+.pill{font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--bg)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+nav button{background:none;color:var(--mut);display:grid;justify-items:center;gap:2px;font-size:.78rem;padding:4px 16px}
+nav button.on{color:var(--acc)}nav svg{width:24px;height:24px}
+.err{color:var(--bad);font-size:.9rem;min-height:1.3em;margin:6px 0}
 [hidden]{display:none!important}
-</style></head><body><main>
-<div class="top"><h1>Ritmo de Treinos</h1><button id="sair" class="ghost" hidden>Sair</button></div>
-<p class="sub">Faça check-in no dia que treinar. O traço preto mostra onde cada um deveria estar hoje.</p>
-
-<section id="login" class="box" hidden>
-  <div class="name" id="ltit">Entrar</div>
-  <div class="f"><label>Nome<input id="lnome" autocomplete="username"></label><label>Senha<input id="lsenha" type="password" autocomplete="current-password"></label></div>
-  <div class="err" id="lerr"></div>
-  <button id="lbtn">Entrar</button> <button id="ltroca" class="ghost">Criar conta</button>
-</section>
-
-<section id="app" hidden>
-  <div id="eu" class="box"></div>
-  <h2>Equipe</h2>
-  <div id="lista" class="box"><span class="info">Ninguém cadastrou meta ainda.</span></div>
-</section>
-<p class="err" id="msg"></p>
-</main>
+</style></head><body><main id="tela"></main><nav id="nav" hidden></nav>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-// Configuração do projeto Firebase RITMO DE TREINO
+// Login do dono do app (troque também no firestore.rules)
+const ADMIN = "erikmaxuey@treinos.app";
 const firebaseConfig = {
   apiKey: "AIzaSyAU57Jh-oPBQdu0Ha_zUUVmqDquhNEt0lk",
   authDomain: "ritmo-de-treino.firebaseapp.com",
@@ -63,69 +61,178 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
 db.enablePersistence().catch(()=>{});
-const $=id=>document.getElementById(id);
-let me=null,rows=[],editando=false,criando=false,unsub=null;
+const T=document.getElementById('tela'),N=document.getElementById('nav');
+let me=null,perfil=null,users={},ck={},desafios=[],membros={},aba='inicio',aberto=null,form=null,criando=false,subs=[],msg='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const email=n=>n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')+'@treinos.app';
-const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const hoje=()=>iso(new Date());
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dt=s=>new Date(s+'T12:00:00'),dias=(a,b)=>Math.round((dt(b)-dt(a))/864e5)+1;
+const br=s=>dt(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
+const isAdmin=()=>me&&me.email===ADMIN;
+const nome=u=>users[u]?.nome||'Participante';
+function avatar(u,g){const f=users[u]?.foto;return f&&f.startsWith('data:image/')?`<img class="av${g?' g':''}" src="${f}" alt="">`:`<span class="av${g?' g':''}">${esc(nome(u).slice(0,2).toUpperCase())}</span>`}
+const ICON={inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',desafios:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
 
-$('ltroca').onclick=()=>{criando=!criando;$('ltit').textContent=criando?'Criar conta':'Entrar';$('lbtn').textContent=criando?'Criar conta':'Entrar';$('ltroca').textContent=criando?'Já tenho conta':'Criar conta';$('lerr').textContent=''};
-$('lbtn').onclick=async()=>{
-  const nome=$('lnome').value.trim(),senha=$('lsenha').value;
-  if(email(nome)==='@treinos.app'){$('lerr').textContent='Digite seu nome.';return}
-  if(senha.length<6){$('lerr').textContent='A senha precisa ter pelo menos 6 caracteres.';return}
-  try{
-    if(criando){const c=await auth.createUserWithEmailAndPassword(email(nome),senha);await c.user.updateProfile({displayName:nome})}
-    else await auth.signInWithEmailAndPassword(email(nome),senha);
-  }catch(e){$('lerr').textContent=e.code==='auth/email-already-in-use'?'Esse nome já está em uso. Escolha outro ou entre.':criando?'Não foi possível criar a conta.':'Nome ou senha incorretos.'}
-};
-$('sair').onclick=()=>auth.signOut();
-
-auth.onAuthStateChanged(u=>{
-  me=u;$('login').hidden=!!u;$('app').hidden=!u;$('sair').hidden=!u;
-  if(unsub){unsub();unsub=null}
-  if(u)unsub=db.collection('atletas').onSnapshot(s=>{rows=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>$('msg').textContent='Erro ao carregar os dados.');
-});
-
-function calc(r){
-  const total=dias(r.inicio,r.fim),dec=Math.min(Math.max(dias(r.inicio,hoje()),0),total);
-  const feitos=(r.dias||[]).filter(d=>d>=r.inicio&&d<=r.fim).length,esp=r.meta*dec/total;
-  return{feitos,esp,diff:feitos-esp,porSem:Math.max(r.meta-feitos,0)/Math.max((total-dec)/7,1/7),pct:Math.min(feitos/r.meta,1),pEsp:Math.min(esp/r.meta,1)};
+/* ---------- autenticação ---------- */
+function telaLogin(err){
+  N.hidden=true;
+  T.innerHTML=`<h1>Ritmo de<br>Treinos</h1><p class="mut">Você contra a sua meta.</p>
+  <div class="card"><div class="cond" style="font-size:1.3rem">${criando?'Criar conta':'Entrar'}</div>
+  <div class="f"><label>Nome<input id="ln" autocomplete="username"></label><label>Senha<input id="ls" type="password" autocomplete="current-password"></label></div>
+  <div class="err">${esc(err||'')}</div><button id="lb">${criando?'Criar conta':'Entrar'}</button> <button class="lnk" id="lt">${criando?'Já tenho conta':'Criar conta'}</button></div>`;
+  lt.onclick=()=>{criando=!criando;telaLogin()};
+  lb.onclick=async()=>{const n=ln.value.trim(),s=ls.value;
+    if(email(n)==='@treinos.app')return telaLogin('Digite seu nome.');
+    if(s.length<6)return telaLogin('A senha precisa ter pelo menos 6 caracteres.');
+    try{if(criando){const c=await auth.createUserWithEmailAndPassword(email(n),s);await c.user.updateProfile({displayName:n})}
+      else await auth.signInWithEmailAndPassword(email(n),s)}
+    catch(e){telaLogin(e.code==='auth/email-already-in-use'?'Esse nome já está em uso. Escolha outro ou entre.':criando?'Não foi possível criar a conta.':'Nome ou senha incorretos.')}};
 }
-const status=c=>c.diff>=0?['No ritmo ou à frente (+'+c.diff.toFixed(1)+')','var(--ok)']:c.diff>-2?['Um pouco atrás ('+c.diff.toFixed(1)+')','var(--warn)']:['Atrasado ('+c.diff.toFixed(1)+')','var(--bad)'];
+auth.onAuthStateChanged(u=>{
+  subs.forEach(f=>f());subs=[];me=u;perfil=null;
+  if(!u)return telaLogin();
+  T.innerHTML='<p class="mut">Carregando…</p>';
+  subs.push(db.doc('users/'+u.uid).onSnapshot(async s=>{
+    if(!s.exists){await db.doc('users/'+u.uid).set({nome:u.displayName||'Participante',status:isAdmin()?'aprovado':'pendente',criado:Date.now()}).catch(()=>{});return}
+    const antes=perfil?.status;perfil=s.data();
+    if(perfil.status!=='aprovado')return telaEspera();
+    if(antes!=='aprovado'){iniciar();migrar()}
+    render();
+  },()=>{T.innerHTML='<p class="err">Erro ao carregar. Verifique as regras do Firebase.</p>'}));
+});
+function telaEspera(){
+  N.hidden=true;
+  T.innerHTML=`<h1>Quase lá</h1><div class="card"><p>${perfil.status==='recusado'?'Seu acesso não foi liberado pelo administrador.':'Sua conta foi criada e está aguardando a aprovação do administrador. Assim que for liberada, esta tela atualiza sozinha.'}</p><button class="sec" id="sa">Sair</button></div>`;
+  sa.onclick=()=>auth.signOut();
+}
+function iniciar(){
+  subs.push(db.collection('users').onSnapshot(s=>{users={};s.forEach(d=>users[d.id]=d.data());render()}));
+  subs.push(db.collection('checkins').onSnapshot(s=>{ck={};s.forEach(d=>ck[d.id]=d.data().dias||[]);render()}));
+  subs.push(db.collection('desafios').onSnapshot(s=>{desafios=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.inicio.localeCompare(a.inicio));render()}));
+  subs.push(db.collectionGroup('membros').onSnapshot(s=>{membros={};s.forEach(d=>{const k=d.ref.parent.parent.id;(membros[k]=membros[k]||{})[d.id]=d.data().meta});render()}));
+}
+async function migrar(){ // traz os dados da versão anterior
+  if(perfil.migrado)return;
+  try{const a=await db.doc('atletas/'+me.uid).get();
+    if(a.exists){const v=a.data();
+      await db.doc('checkins/'+me.uid).set({dias:v.dias||[]});
+      const l=db.doc('desafios/legado');
+      if(!(await l.get()).exists)await l.set({nome:'Meta '+v.inicio.slice(0,4),tipo:'meta',inicio:v.inicio,fim:v.fim,criador:me.uid});
+      await l.collection('membros').doc(me.uid).set({meta:v.meta});}
+    await db.doc('users/'+me.uid).update({migrado:true});
+  }catch(e){}
+}
 
+/* ---------- cálculo do ritmo ---------- */
+function calc(d,meta,ds){
+  const total=dias(d.inicio,d.fim),dec=Math.min(Math.max(dias(d.inicio,hoje()),0),total);
+  if(d.tipo==='diario')meta=total;
+  const feitos=(ds||[]).filter(x=>x>=d.inicio&&x<=d.fim).length,esp=meta*dec/total,saldo=feitos-esp;
+  const restam=total-dec,falta=Math.max(meta-feitos,0);
+  let dica;
+  if(falta===0)dica='Meta batida!';
+  else if(falta>restam+(ck[me.uid]?.includes(hoje())?0:1))dica='Não dá mais para bater a meta neste desafio';
+  else if(saldo>=1)dica='Pode folgar até '+Math.floor(saldo)+(Math.floor(saldo)>1?' dias':' dia')+' e continua no ritmo';
+  else dica='Precisa de '+(falta/Math.max(restam/7,1/7)).toFixed(1).replace('.',',')+' treinos por semana';
+  const cor=saldo>=-0.5?'var(--ok)':saldo>-3?'var(--warn)':'var(--bad)';
+  const mI=hoje().slice(0,7)+'-01',mF=iso(new Date(dt(mI).getFullYear(),dt(mI).getMonth()+1,0));
+  const a=mI>d.inicio?mI:d.inicio,b=mF<d.fim?mF:d.fim,dm=b>=a?dias(a,b):0;
+  const mensal=meta/(total/30.4375),mesEsp=meta*dm/total,mesFeitos=(ds||[]).filter(x=>x>=a&&x<=b).length;
+  return{meta,feitos,esp,saldo,dica,cor,mensal,mesEsp,mesFeitos,p:Math.min(feitos/meta,1),pe:Math.min(esp/meta,1),ativo:hoje()>=d.inicio&&hoje()<=d.fim};
+}
+function ring(c){
+  const C=188.5,a=(c.pe*360-90)*Math.PI/180;
+  return `<svg viewBox="0 0 80 80" width="80" height="80"><circle cx="40" cy="40" r="30" fill="none" stroke="var(--line)" stroke-width="8"/>
+  <circle cx="40" cy="40" r="30" fill="none" stroke="${c.cor}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c.p*C} ${C}" transform="rotate(-90 40 40)"/>
+  <circle cx="${40+30*Math.cos(a)}" cy="${40+30*Math.sin(a)}" r="4" fill="var(--ink)"/>
+  <text x="40" y="46" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="19" fill="var(--ink)">${c.feitos}/${c.meta}</text></svg>`;
+}
+const nf=v=>v.toFixed(1).replace('.',',').replace(',0','');
+const fmtS=s=>{const r=Math.round(s);return r===0?'Na média':Math.abs(r)+(r>0?' acima da média':' abaixo da média')};
+
+/* ---------- telas ---------- */
 function render(){
-  const mine=rows.find(r=>r.id===me.uid),box=$('eu');
-  if(mine&&!editando){
-    const feito=(mine.dias||[]).includes(hoje());
-    box.innerHTML='<div class="ck"><div><div class="name">Treinou hoje?</div><div class="info"></div></div><button></button></div><button class="ghost">Editar minha meta</button>';
-    box.querySelector('.info').textContent='Meta: '+mine.meta+' treinos até '+dt(mine.fim).toLocaleDateString('pt-BR');
-    const b=box.querySelector('.ck button');b.textContent=feito?'Check-in feito ✓':'Fazer check-in';if(feito)b.className='done';
-    b.onclick=()=>{const h=hoje(),d=(mine.dias||[]).filter(x=>x!==h);if(!feito)d.push(h);
-      db.doc('atletas/'+me.uid).update({dias:d.sort()}).catch(()=>$('msg').textContent='Não foi possível registrar o check-in.')};
-    box.querySelector('.ghost').onclick=()=>{editando=true;render()};
-  }else{
-    const y=new Date().getFullYear();
-    box.innerHTML='<div class="name">Minha meta</div><div class="f"><label>Quantos treinos<input id="m" type="number" min="1"></label><label>De<input id="i" type="date"></label><label>Até<input id="t" type="date"></label></div><button id="s">Salvar meta</button>';
-    $('m').value=mine?.meta||200;$('i').value=mine?.inicio||y+'-01-01';$('t').value=mine?.fim||y+'-12-31';
-    $('s').onclick=async()=>{const meta=+$('m').value,inicio=$('i').value,fim=$('t').value;
-      if(!meta||!inicio||!fim||fim<inicio){$('msg').textContent='Preencha a meta e um período válido.';return}
-      try{await db.doc('atletas/'+me.uid).set({nome:me.displayName||'Participante',meta,inicio,fim,dias:mine?.dias||[]});editando=false;$('msg').textContent='';render()}
-      catch(e){$('msg').textContent='Não foi possível salvar a meta.'}};
-  }
-  const l=$('lista');if(!rows.length)return;l.innerHTML='';
-  rows.map(r=>({r,c:calc(r)})).sort((a,b)=>b.c.diff-a.c.diff).forEach(({r,c})=>{
-    const [txt,cor]=status(c),d=document.createElement('div');d.className='row';
-    d.innerHTML='<div class="top"><span class="name"></span><span class="big"></span></div><div class="track"><div class="fill"></div><div class="mark"></div></div><div class="top"><span class="name t" style="font-size:.9rem"></span><span class="info e"></span></div><div class="info w"></div>';
-    d.querySelector('.name').textContent=r.nome+(r.id===me.uid?' (você)':'');
-    d.querySelector('.big').textContent=c.feitos+'/'+r.meta;
-    const f=d.querySelector('.fill');f.style.width=c.pct*100+'%';f.style.background=cor;
-    d.querySelector('.mark').style.left='calc('+c.pEsp*100+'% - 1px)';
-    const t=d.querySelector('.t');t.textContent=txt;t.style.color=cor;
-    d.querySelector('.e').textContent='Deveria ter '+c.esp.toFixed(1);
-    d.querySelector('.w').textContent='Precisa de '+c.porSem.toFixed(1)+' treinos por semana para bater a meta';
-    l.append(d);
-  });
+  if(!perfil||perfil.status!=='aprovado')return;
+  N.hidden=false;
+  N.innerHTML=['inicio','desafios','perfil'].map(k=>`<button data-a="${k}" class="${aba===k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${{inicio:'Início',desafios:'Desafios',perfil:'Perfil'}[k]}</button>`).join('');
+  N.querySelectorAll('button').forEach(b=>b.onclick=()=>{aba=b.dataset.a;aberto=null;form=null;msg='';render();scrollTo(0,0)});
+  ({inicio:telaInicio,desafios:aberto?telaDesafio:telaDesafios,perfil:telaPerfil})[aba]();
+}
+function telaInicio(){
+  const meus=ck[me.uid]||[],feito=meus.includes(hoje()),d=new Date(),ano=d.getFullYear(),mes=d.getMonth();
+  const prim=new Date(ano,mes,1).getDay(),ult=new Date(ano,mes+1,0).getDate();
+  let cal=['D','S','T','Q','Q','S','S'].map(x=>`<span class="w">${x}</span>`).join('')+'<span></span>'.repeat(prim);
+  for(let i=1;i<=ult;i++){const s=iso(new Date(ano,mes,i));cal+=`<span class="${meus.includes(s)?'t':''} ${s===hoje()?'h':''}">${i}</span>`}
+  const noMes=meus.filter(x=>x.startsWith(hoje().slice(0,7))).length;
+  const ativos=desafios.filter(x=>membros[x.id]?.[me.uid]!==undefined&&calc(x,1,[]).ativo);
+  T.innerHTML=`<div class="row"><div><p class="mut sm" style="margin:0">${d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p><h1>Olá, ${esc(nome(me.uid).split(' ')[0])}</h1></div>${avatar(me.uid)}</div>
+  <div class="card" style="text-align:center">${feito?`<button class="big feito" disabled>✓ Treino de hoje registrado</button><button class="lnk sm" id="dz">Marquei por engano, desfazer</button>`:`<button class="big" id="ci">FAZER CHECK-IN DE HOJE</button><p class="mut sm" style="margin:8px 0 0">Um check-in por dia. Vale para todos os seus desafios ativos.</p>`}<p class="err">${esc(msg)}</p></div>
+  <div class="card"><div class="row"><b>${d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</b><span class="pill">${noMes} ${noMes===1?'treino':'treinos'} no mês</span></div><div class="cal">${cal}</div></div>
+  <h2>Seus desafios ativos</h2>${ativos.length?ativos.map(x=>{const c=calc(x,membros[x.id][me.uid],meus);return `<div class="card row" data-d="${x.id}" style="cursor:pointer">${ring(c)}<div style="flex:1"><b>${esc(x.nome)}</b><div class="sm" style="color:${c.cor};font-weight:600">${fmtS(c.saldo)}</div><div class="sm">Deveria ter ${Math.round(c.esp)}, tem ${c.feitos}</div><div class="sm mut">${esc(c.dica)}</div></div></div>`}).join(''):'<div class="card mut">Você ainda não participa de nenhum desafio ativo. Vá em Desafios para entrar ou criar um.</div>'}`;
+  T.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>{aba='desafios';aberto=e.dataset.d;render()});
+  if(!feito)ci.onclick=async()=>{ci.disabled=true;
+    const atual=(await db.doc('checkins/'+me.uid).get()).data()?.dias||[];
+    if(atual.includes(hoje()))return render();
+    db.doc('checkins/'+me.uid).set({dias:[...atual,hoje()].sort()}).catch(()=>{msg='Não foi possível registrar. Tente de novo.';render()})};
+  else dz.onclick=()=>db.doc('checkins/'+me.uid).set({dias:meus.filter(x=>x!==hoje())});
+}
+function telaDesafios(){
+  const y=new Date().getFullYear()+1;
+  T.innerHTML=`<div class="row"><h1>Desafios</h1><button id="nv">${form?'Cancelar':'+ Novo'}</button></div>
+  ${form?`<div class="card"><b>Novo desafio</b><div class="f"><label>Nome<input id="dn" placeholder="Desafio ${y}"></label>
+  <label>Tipo<select id="dtp"><option value="meta">Meta de treinos (cada um define a sua)</option><option value="diario">Treinar todos os dias do período</option></select></label>
+  <label>Início<input id="di" type="date" value="${y}-01-01"></label><label>Fim<input id="df" type="date" value="${y}-12-31"></label></div><p class="err">${esc(msg)}</p><button id="ds">Criar desafio</button></div>`:''}
+  ${desafios.length?desafios.map(x=>{const n=Object.keys(membros[x.id]||{}).length,c=calc(x,1,[]),st=hoje()<x.inicio?'Começa em breve':c.ativo?'Em andamento':'Encerrado';
+    return `<div class="card" data-d="${x.id}" style="cursor:pointer"><div class="row"><b class="cond" style="font-size:1.25rem">${esc(x.nome)}</b><span class="pill">${st}</span></div>
+    <div class="sm mut">${x.tipo==='diario'?'Todos os dias':'Meta individual'} · ${br(x.inicio)} a ${br(x.fim)}</div>
+    <div class="row" style="justify-content:flex-start;gap:0;margin-top:10px">${Object.keys(membros[x.id]||{}).slice(0,6).map(u=>`<span style="margin-right:-8px">${avatar(u)}</span>`).join('')}<span class="sm mut" style="margin-left:16px">${n} ${n===1?'participante':'participantes'}</span></div></div>`}).join(''):'<div class="card mut">Crie o primeiro desafio do grupo.</div>'}`;
+  nv.onclick=()=>{form=!form;msg='';render()};
+  T.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>{aberto=e.dataset.d;render();scrollTo(0,0)});
+  if(form)ds.onclick=async()=>{const v={nome:dn.value.trim(),tipo:dtp.value,inicio:di.value,fim:df.value,criador:me.uid};
+    if(!v.nome||!v.inicio||!v.fim||v.fim<v.inicio){msg='Preencha o nome e um período válido.';return render()}
+    try{const r=await db.collection('desafios').add(v);form=null;msg='';aberto=r.id;render()}catch(e){msg='Não foi possível criar o desafio.';render()}};
+}
+function telaDesafio(){
+  const d=desafios.find(x=>x.id===aberto);if(!d){aberto=null;return render()}
+  const ms=membros[d.id]||{},sou=ms[me.uid]!==undefined,total=dias(d.inicio,d.fim);
+  const lst=Object.entries(ms).map(([u,m])=>({u,c:calc(d,m,ck[u])})).sort((a,b)=>a.u===me.uid?-1:b.u===me.uid?1:nome(a.u).localeCompare(nome(b.u),'pt-BR'));
+  const max=Math.max(3,...lst.map(x=>Math.abs(x.c.saldo)));
+  T.innerHTML=`<button class="lnk" id="vt">‹ Desafios</button><h1>${esc(d.nome)}</h1>
+  <p class="mut sm" style="margin:4px 0 0">${d.tipo==='diario'?'Treinar todos os '+total+' dias':'Cada um contra a própria meta'} · ${br(d.inicio)} a ${br(d.fim)}</p>
+  ${sou?'':`<div class="card"><b>Participar deste desafio</b>${d.tipo==='meta'?'<div class="f"><label>Sua meta de treinos no período<input id="mm" type="number" min="1" max="'+total+'"></label></div>':'<p class="sm mut">A meta é treinar todos os dias do período.</p>'}<p class="err">${esc(msg)}</p><button id="en">Entrar no desafio</button></div>`}
+  ${lst.length?`<div class="card"><div class="rings">${lst.map(x=>`<div>${ring(x.c)}<div class="sm" style="font-weight:600">${esc(nome(x.u).split(' ')[0])}</div></div>`).join('')}</div><p class="sm mut" style="margin:10px 0 0">O anel é a meta de cada um. O ponto preto mostra onde a pessoa deveria estar hoje.</p></div>
+  <h2>Cada um contra a própria média</h2><div class="card">${lst.map(x=>{const w=Math.min(Math.abs(x.c.saldo)/max,1)*100;return `<div class="item"><div class="row"><span class="row" style="gap:10px">${avatar(x.u)}<b>${esc(nome(x.u))}${x.u===me.uid?' (você)':''}</b></span><b style="color:${x.c.cor}">${fmtS(x.c.saldo)}</b></div>
+  <div class="bar"><div style="justify-content:flex-end">${x.c.saldo<0?`<div style="width:${w}%;background:${x.c.cor};border-radius:5px 0 0 5px"></div>`:''}</div><div class="z"></div><div>${x.c.saldo>=0?`<div style="width:${w}%;background:${x.c.cor};border-radius:0 5px 5px 0"></div>`:''}</div></div>
+  <div class="st"><div><span>Deveria ter</span><b>${Math.round(x.c.esp)}</b></div><div><span>Tem</span><b style="color:${x.c.cor}">${x.c.feitos}</b></div><div><span>Meta</span><b>${x.c.meta}</b></div></div>
+  <div class="sm mut">Média da meta: ${nf(x.c.mensal)} treinos por mês · Este mês: ${x.c.mesFeitos} de ${nf(x.c.mesEsp)}</div><div class="sm mut">${esc(x.c.dica)}</div></div>`}).join('')}</div>`:'<div class="card mut">Ninguém entrou neste desafio ainda.</div>'}
+  ${sou&&d.tipo==='meta'?`<div class="card"><b>Sua meta</b><div class="f"><label>Treinos no período<input id="mm" type="number" min="1" max="${total}" value="${ms[me.uid]}"></label></div><p class="err">${esc(msg)}</p><button class="sec" id="en">Salvar meta</button> <button class="lnk" id="sai">Sair do desafio</button></div>`:sou?'<div class="card"><button class="lnk" id="sai">Sair do desafio</button></div>':''}
+  ${isAdmin()||d.criador===me.uid?'<p><button class="lnk" id="ex" style="color:var(--bad)">Excluir desafio</button></p>':''}`;
+  vt.onclick=()=>{aberto=null;msg='';render()};
+  const ref=db.doc('desafios/'+d.id+'/membros/'+me.uid);
+  if(window.en)en.onclick=async()=>{const m=d.tipo==='diario'?total:+mm.value;
+    if(!m||m<1||m>total){msg='Informe uma meta entre 1 e '+total+'.';return render()}
+    try{await ref.set({meta:m});msg='';render()}catch(e){msg='Não foi possível salvar.';render()}};
+  if(window.sai)sai.onclick=()=>{if(window.confirm('Sair deste desafio?'))ref.delete()};
+  if(window.ex)ex.onclick=()=>{if(window.confirm('Excluir o desafio "'+d.nome+'" para todos?')){db.doc('desafios/'+d.id).delete();aberto=null;render()}};
+}
+function telaPerfil(){
+  const pend=Object.entries(users).filter(([,u])=>u.status==='pendente'),apr=Object.entries(users).filter(([k,u])=>u.status==='aprovado'&&k!==me.uid);
+  T.innerHTML=`<h1>Perfil</h1><div class="card" style="text-align:center">${avatar(me.uid,1)}<br><label class="lnk" style="display:inline;color:var(--acc);font-weight:600;cursor:pointer">Trocar foto<input id="ft" type="file" accept="image/*" hidden></label>
+  <div class="f" style="text-align:left"><label>Nome de exibição<input id="pn" value="${esc(nome(me.uid))}"></label></div><p class="err">${esc(msg)}</p><button id="ps">Salvar perfil</button></div>
+  ${isAdmin()?`<h2>Aguardando aprovação</h2><div class="card">${pend.length?pend.map(([k,u])=>`<div class="item row"><b>${esc(u.nome)}</b><span><button data-ok="${k}">Aprovar</button> <button class="sec" data-no="${k}">Recusar</button></span></div>`).join(''):'<span class="mut">Nenhum pedido no momento.</span>'}</div>
+  <h2>Membros</h2><div class="card">${apr.length?apr.map(([k,u])=>`<div class="item row"><span class="row" style="gap:10px">${avatar(k)}<b>${esc(u.nome)}</b></span><button class="lnk" style="color:var(--bad)" data-no="${k}">Remover</button></div>`).join(''):'<span class="mut">Só você por enquanto. Envie o link do app e aprove quem criar conta.</span>'}</div>`:''}
+  <p><button class="sec" id="sa">Sair da conta</button></p>`;
+  ps.onclick=async()=>{const n=pn.value.trim();if(!n){msg='Digite um nome.';return render()}
+    try{await db.doc('users/'+me.uid).update({nome:n});msg='';render()}catch(e){msg='Não foi possível salvar.';render()}};
+  ft.onchange=()=>{const f=ft.files[0];if(!f)return;const im=new Image();im.onload=async()=>{
+    const s=200,c=document.createElement('canvas'),k=Math.min(im.width,im.height);c.width=c.height=s;
+    c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,s,s);
+    try{await db.doc('users/'+me.uid).update({foto:c.toDataURL('image/jpeg',0.75)});msg=''}catch(e){msg='Não foi possível salvar a foto.'}render()};
+    im.onerror=()=>{msg='Não foi possível abrir essa imagem.';render()};im.src=URL.createObjectURL(f)};
+  T.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>db.doc('users/'+b.dataset.ok).update({status:'aprovado'}));
+  T.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{if(window.confirm('Bloquear o acesso de '+users[b.dataset.no].nome+'?'))db.doc('users/'+b.dataset.no).update({status:'recusado'})});
+  sa.onclick=()=>auth.signOut();
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
